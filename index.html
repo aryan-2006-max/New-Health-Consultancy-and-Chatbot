@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Connect India - Awareness & Care</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="logo">Health Connect India</div>
+      <nav>
+        <button data-section="home">Home</button>
+        <button data-section="health-info">Health Info</button>
+        <button data-section="chatbot">Health Chatbot</button>
+        <button data-section="doctors">Doctors & Appointments</button>
+        <button data-section="community">Community</button>
+        <button data-section="share">Awareness Share</button>
+        <button data-section="auth">Sign Up / Login</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Home Section -->
+      <section id="home" class="page-section active">
+        <h1>Welcome to Health Connect India</h1>
+        <p>
+          A platform to spread health awareness, connect with doctors across India,
+          and build supportive communities for people with similar health conditions.
+        </p>
+        <div class="home-grid">
+          <div class="card" data-section-link="health-info">
+            <h2>Health Awareness</h2>
+            <p>Browse reliable information about common diseases, symptoms, and prevention.</p>
+          </div>
+          <div class="card" data-section-link="chatbot">
+            <h2>Health Chatbot</h2>
+            <p>Ask basic health-related questions and get instant informational answers.</p>
+          </div>
+          <div class="card" data-section-link="doctors">
+            <h2>Doctor Consultancy</h2>
+            <p>Find doctors across India and book demo appointments online.</p>
+          </div>
+          <div class="card" data-section-link="community">
+            <h2>Community Support</h2>
+            <p>Connect with people in your area with similar conditions or symptoms.</p>
+          </div>
+          <div class="card" data-section-link="share">
+            <h2>Spread Awareness</h2>
+            <p>Share health awareness messages via WhatsApp and SMS.</p>
+          </div>
+        </div>
+        <p class="disclaimer">
+          Disclaimer: This platform is for general health awareness only. It does not provide
+          medical diagnosis or emergency services. For serious symptoms, contact your doctor
+          or emergency services immediately.
+        </p>
+      </section>
+
+      <!-- Health Info Section -->
+      <section id="health-info" class="page-section">
+        <h1>Health Awareness Information</h1>
+        <p>Search for a disease or browse the list to learn more.</p>
+        <input
+          type="search"
+          id="disease-search"
+          placeholder="Search by disease name, e.g. diabetes, dengue..."
+          aria-label="Search diseases"
+        />
+        <div id="disease-list" class="card-grid"></div>
+      </section>
+
+      <!-- Chatbot Section -->
+      <section id="chatbot" class="page-section">
+        <h1>Health Chatbot</h1>
+        <p class="disclaimer">
+          This chatbot provides general informational responses only and is not a substitute
+          for professional medical advice, diagnosis, or treatment.
+        </p>
+        <div class="chat-container">
+          <div id="chat-window" class="chat-window" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Ask about symptoms, prevention, lifestyle tips..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Doctors & Appointments Section -->
+      <section id="doctors" class="page-section">
+        <h1>Doctors & Appointments (Demo)</h1>
+        <p>
+          Search doctors by city and specialty, then book a demo appointment.
+          Use the same email as your login so appointments can be linked to you.
+        </p>
+        <div class="filters">
+          <select id="filter-city">
+            <option value="">All cities</option>
+          </select>
+          <select id="filter-specialty">
+            <option value="">All specialties</option>
+          </select>
+        </div>
+        <div id="doctor-list" class="card-grid"></div>
+
+        <h2>Book Appointment</h2>
+        <form id="appointment-form" class="form-grid">
+          <label>
+            Your email (must match login):
+            <input type="email" id="appt-email" required />
+          </label>
+          <label>
+            Select doctor:
+            <select id="appt-doctor" required></select>
+          </label>
+          <label>
+            Date:
+            <input type="date" id="appt-date" required />
+          </label>
+          <label>
+            Time:
+            <input type="time" id="appt-time" required />
+          </label>
+          <label>
+            Reason:
+            <textarea id="appt-reason" rows="2" required></textarea>
+          </label>
+          <button type="submit">Book Appointment</button>
+        </form>
+
+        <h2>Your Upcoming Appointments</h2>
+        <p class="small-text">Enter your email and click "Load Appointments" to view them.</p>
+        <div class="inline-form">
+          <input type="email" id="appt-view-email" placeholder="Your email" />
+          <button id="load-appointments">Load Appointments</button>
+        </div>
+        <ul id="appointment-list" class="list"></ul>
+      </section>
+
+      <!-- Community Section -->
+      <section id="community" class="page-section">
+        <h1>Community Support</h1>
+        <p>
+          Create or join communities with people who have similar conditions or symptoms in
+          your city. Use respectful language and do not share sensitive personal details.
+        </p>
+
+        <h2>Create a Community Post</h2>
+        <form id="community-form" class="form-grid">
+          <label>
+            Disease / Condition:
+            <input type="text" id="community-disease" required />
+          </label>
+          <label>
+            City / Area:
+            <input type="text" id="community-city" required />
+          </label>
+          <label>
+            Your message:
+            <textarea id="community-message" rows="3" required></textarea>
+          </label>
+          <button type="submit">Post to Community</button>
+        </form>
+
+        <h2>Find People Near You</h2>
+        <div class="filters">
+          <input
+            type="text"
+            id="community-filter-disease"
+            placeholder="Filter by disease"
+            aria-label="Filter community by disease"
+          />
+          <input
+            type="text"
+            id="community-filter-city"
+            placeholder="Filter by city"
+            aria-label="Filter community by city"
+          />
+        </div>
+        <ul id="community-list" class="list"></ul>
+      </section>
+
+      <!-- Awareness Share Section -->
+      <section id="share" class="page-section">
+        <h1>Spread Health Awareness</h1>
+        <p>
+          Share helpful health awareness messages with your friends and family via WhatsApp
+          and SMS.
+        </p>
+        <label class="full-width">
+          Awareness message:
+          <textarea id="share-message" rows="4">
+Stay safe and healthy! Wash your hands regularly, wear a mask in crowded places, stay active, eat balanced food, and get regular health checkups. If you feel unwell, consult a doctor early.
+          </textarea>
+        </label>
+        <div class="share-buttons">
+          <a id="share-whatsapp" class="btn" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <a id="share-sms" class="btn">Share via SMS</a>
+        </div>
+      </section>
+
+      <!-- Auth Section -->
+      <section id="auth" class="page-section">
+        <h1>Sign Up / Login</h1>
+        <div class="auth-grid">
+          <div>
+            <h2>Sign Up</h2>
+            <form id="signup-form" class="form-grid">
+              <label>
+                Name:
+                <input type="text" id="signup-name" required />
+              </label>
+              <label>
+                Email:
+                <input type="email" id="signup-email" required />
+              </label>
+              <label>
+                Password (demo only):
+                <input type="password" id="signup-password" required minlength="6" />
+              </label>
+              <button type="submit">Create Account</button>
+            </form>
+          </div>
+
+          <div>
+            <h2>Login</h2>
+            <form id="login-form" class="form-grid">
+              <label>
+                Email:
+                <input type="email" id="login-email" required />
+              </label>
+              <label>
+                Password:
+                <input type="password" id="login-password" required />
+              </label>
+              <button type="submit">Login</button>
+            </form>
+            <p id="current-user" class="small-text"></p>
+            <button id="logout-btn" class="link-button" type="button">Logout</button>
+          </div>
+        </div>
+        <p class="disclaimer small-text">
+          Note: This authentication is for demonstration only and not secure enough for
+          real medical data. Do not reuse real passwords.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; <span id="year"></span> Health Connect India. For awareness and educational purposes only.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
